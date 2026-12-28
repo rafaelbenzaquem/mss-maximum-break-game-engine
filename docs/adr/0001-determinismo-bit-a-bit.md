@@ -2,14 +2,16 @@
 id: ADR-0001
 tipo: adr
 titulo: Determinismo bit a bit em todas as plataformas
-status: proposta
+status: aceita
 data: 2026-12-28
-decisores: []
+decisores: [responsável]
 relacionados: [M1]
 atualizado_em: 2026-12-28
 ---
 
 # ADR-0001 — Determinismo bit a bit em todas as plataformas
+
+Aprovada pelo responsável em 28/12/2026 (documentado).
 
 ## Contexto
 
@@ -23,11 +25,11 @@ O Rust [garante](https://doc.rust-lang.org/std/primitive.f64.html) o resultado e
 
 | Opção | Prós | Contras |
 |---|---|---|
-| **A — `f64` com operações garantidas** (recomendada) | É o que o protótipo já faz no laço; permite conferir o porte bit a bit; rápido | Exige disciplina e verificação automática |
+| **A — `f64` com operações garantidas** (escolhida) | É o que o protótipo já faz no laço; permite conferir o porte bit a bit; rápido | Exige disciplina e verificação automática |
 | B — Ponto fixo | Determinismo por construção | Reescrever e recalibrar o modelo; risco de estouro; perde a conferência com o protótipo |
 | C — Tolerar diferenças e corrigir no fim | Simples | A animação salta, e a auditoria perde valor |
 
-## Decisão proposta
+## Decisão
 
 Opção A, com estas regras:
 

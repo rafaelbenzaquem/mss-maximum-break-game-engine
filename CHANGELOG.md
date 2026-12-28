@@ -9,4 +9,5 @@ Todas as mudanças relevantes desta biblioteca. Formato: Keep a Changelog; vers�
 - Plano de desenvolvimento, modelo físico com parâmetros e ADR-0001.
 
 ### Alterado
+- ADR-0001 aceita: resultado idêntico, bit a bit, em toda plataforma.
 - Documentação independente dos repositórios privados, com as decisões em aberto no próprio plano.
