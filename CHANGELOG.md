@@ -6,3 +6,6 @@ Todas as mudanças relevantes desta biblioteca. Formato: Keep a Changelog; vers�
 
 ### Adicionado
 - Plano de desenvolvimento, modelo físico com parâmetros e ADR-0001.
+
+### Alterado
+- Documentação independente dos repositórios privados, com as decisões em aberto no próprio plano.

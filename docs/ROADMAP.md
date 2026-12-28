@@ -10,7 +10,7 @@ atualizado_em: 2026-12-28
 
 # Plano de desenvolvimento — engine
 
-Parte do [plano geral](https://github.com/rafaelbenzaquem/mss-maximum-break/blob/main/docs/ROADMAP.md). A engine vem primeiro: servidor e aplicativos dependem dela. Esforço: P, M ou G; não são prazos.
+A engine é a primeira parte do Maximum Break a ser feita: o servidor e os aplicativos dependem dela. Esforço: P, M ou G; não são prazos.
 
 ## Objetivo
 
@@ -26,7 +26,7 @@ Portar o protótipo para Rust sem mudar o resultado, abrir o código e dar a qua
 | `mb-replay` | Formato da partida gravada e verificação | `mb-physics`, `mb-rules` |
 | `mb-audit` | Programa de linha de comando do verificador | `mb-replay` |
 
-`mb-rules` na biblioteca pública depende da [D6](https://github.com/rafaelbenzaquem/mss-maximum-break/blob/main/docs/pendencias.md).
+`mb-rules` na biblioteca pública depende da [D6](#decisões-em-aberto).
 
 ### Uso previsto
 
@@ -42,13 +42,13 @@ let outcome = game.resolve(&report); // códigos, nunca frases
 
 ## Marcos
 
-| Marco | Resultado | Fase geral | Esforço | Status |
-|---|---|---|---|---|
-| [M1 — Porte fiel](#m1--porte-fiel) | A física em Rust repete o protótipo bit a bit, em todas as plataformas | F1 | G | proposto |
-| [M2 — Regras e mira](#m2--regras-e-mira) | As quatro modalidades e a linha de mira, com o mesmo comportamento do protótipo | F2 (Bola 8) e F4 | G | proposto |
-| [M3 — Auditoria pública](#m3--auditoria-pública) | Qualquer pessoa baixa uma partida e confere o resultado | F5 | M | proposto |
-| [M4 — Calibração](#m4--calibração) | Valores medidos em mesa real no lugar das estimativas | Contínua | G | proposto |
-| [M5 — Efeitos novos](#m5--efeitos-novos) | Desvio da branca, massé, tabela mais real e salto | Contínua | G | proposto |
+| Marco | Resultado | Esforço | Status |
+|---|---|---|---|
+| [M1 — Porte fiel](#m1--porte-fiel) | A física em Rust repete o protótipo bit a bit, em todas as plataformas | G | proposto |
+| [M2 — Regras e mira](#m2--regras-e-mira) | As quatro modalidades e a linha de mira, com o mesmo comportamento do protótipo; a Bola 8 e a mira saem primeiro | G | proposto |
+| [M3 — Auditoria pública](#m3--auditoria-pública) | Qualquer pessoa baixa uma partida e confere o resultado | M | proposto |
+| [M4 — Calibração](#m4--calibração) | Valores medidos em mesa real no lugar das estimativas; em paralelo aos demais | G | proposto |
+| [M5 — Efeitos novos](#m5--efeitos-novos) | Desvio da branca, massé, tabela mais real e salto | G | proposto |
 
 ### M1 — Porte fiel
 
@@ -85,7 +85,7 @@ let outcome = game.resolve(&report); // códigos, nunca frases
 - As decisões entre tacadas viram um tipo próprio, com a escolha padrão para quando o tempo acaba. Quem conta o tempo é o servidor.
 - A bola nomeada vai na tacada. O protótipo a deduz pela mira, o que não serve para o jogo online.
 - Os sorteios, como a arrumação e o desempate, entram como dado, para que a partida possa ser refeita.
-- Os testes do protótipo são a base. O da partida inteira da sinuca brasileira precisa aceitar o fim com a preta encaçapada, defeito descrito no diagnóstico geral.
+- Os testes do protótipo são a base. O da partida inteira da sinuca brasileira precisa aceitar o fim com a preta encaçapada: hoje ele exige que ela ainda esteja na mesa e falha no macOS.
 
 **Pronto quando:** todos os casos do protótipo passam, e mil partidas sorteadas de cada modalidade chegam ao fim sem estado inválido.
 
@@ -125,6 +125,16 @@ Depende de acesso a uma mesa e a uma câmera que grave em alta velocidade. Sem i
 | M5-04 | Bola que salta, com altura no estado | G | proposto |
 
 Cada efeito entra sozinho, com nova versão da física, vetores e avaliação da sensação no jogo. A M5-04 muda o estado e o hash; avaliar só depois do lançamento.
+
+## Decisões em aberto
+
+| # | Pergunta | Recomendação | Bloqueia |
+|---|---|---|---|
+| D3 | Qual licença? | MIT ou Apache-2.0, à escolha de quem usa, como é comum em Rust; MPL-2.0 se a intenção for que melhorias voltem para o projeto | M1-01 |
+| D6 | As regras das modalidades também ficam nesta biblioteca? | Sim, num crate separado da física, para que o árbitro também possa ser auditado | M2 |
+| D11 | Quem confere a sinuca brasileira com o texto oficial da CBBS? | O responsável obtém o documento, e o texto do protótipo é comparado com ele | M2-07 |
+
+A numeração é a do plano do produto, por isso não é seguida.
 
 ## Riscos
 
