@@ -1,0 +1,16 @@
+[package]
+name = "mb-aim"
+description = "Aim line for billiards: first contact, one cushion rebound and curve, using the same physics as the shot."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+keywords = ["billiards", "snooker", "pool", "aim"]
+categories = ["simulation", "game-engines"]
+
+[dependencies]
+mb-physics = { version = "0.1.0", path = "../mb-physics" }
+
+[lints]
+workspace = true
