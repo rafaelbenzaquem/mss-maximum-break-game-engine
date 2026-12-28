@@ -1,0 +1,8 @@
+# Changelog — Maximum Break game engine
+
+Todas as mudanças relevantes desta biblioteca. Formato: Keep a Changelog; versões: SemVer. A versão da física (`physics_version`) é um número à parte e aparece em cada entrada que a muda.
+
+## [Não publicado]
+
+### Adicionado
+- Plano de desenvolvimento, modelo físico com parâmetros e ADR-0001.
