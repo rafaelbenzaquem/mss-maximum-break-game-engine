@@ -15,7 +15,7 @@ atualizado_em: 2026-12-28
 
 O servidor simula a tacada, e cada aplicativo a repete para animar. Um auditor precisa refazer a partida depois. Todos têm de chegar ao mesmo lugar.
 
-Medições no protótipo, em 28/12/2026 ([diagnóstico](https://github.com/rafaelbenzaquem/mss-maximum-break/blob/main/docs/00-diagnostico.md#determinismo)): mudar o último bit da velocidade não mudou as bolas encaçapadas em nenhuma de 240 tacadas isoladas. Mudar o último bit da mira na primeira tacada alterou o placar de 12 em 30 partidas. O erro cresce de uma tacada para a outra.
+Medições no protótipo em JavaScript, em 28/12/2026 (Node 26.9.0, macOS em arm64): mudar o último bit da velocidade não mudou as bolas encaçapadas em nenhuma de 240 tacadas isoladas. Mudar o último bit da mira na primeira tacada alterou o placar de 12 em 30 partidas simuladas de sinuca brasileira, a mais precoce na 12ª tacada. O erro cresce de uma tacada para a outra.
 
 O Rust [garante](https://doc.rust-lang.org/std/primitive.f64.html) o resultado exato de `sqrt` e segue o IEEE 754 nas quatro operações. Já `sin`, `cos` e semelhantes têm precisão não especificada, que varia por plataforma e versão.
 

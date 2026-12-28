@@ -1,6 +1,6 @@
 # Maximum Break — game engine
 
-Biblioteca pública em Rust com a física de bilhar do [Maximum Break](https://github.com/rafaelbenzaquem/mss-maximum-break): movimento, efeitos, choques, tabelas, caçapas, mesas, bolas e feltros em unidades reais, e as regras de Bola 8, Bola 9, snooker e sinuca brasileira.
+Biblioteca pública em Rust com a física de bilhar do Maximum Break, um jogo de bilhar online: movimento, efeitos, choques, tabelas, caçapas, mesas, bolas e feltros em unidades reais, e as regras de Bola 8, Bola 9, snooker e sinuca brasileira.
 
 O servidor e os aplicativos do jogo usam esta mesma biblioteca. Com ela, qualquer pessoa poderá ler as contas, refazer uma tacada e conferir o resultado.
 
@@ -24,4 +24,4 @@ O servidor e os aplicativos do jogo usam esta mesma biblioteca. Com ela, qualque
 
 ## Licença
 
-A biblioteca será livre. A licença ainda depende de decisão ([D3](https://github.com/rafaelbenzaquem/mss-maximum-break/blob/main/docs/pendencias.md)) e entra antes do primeiro código. Até lá, não há permissão de uso ou redistribuição.
+[MIT](LICENSE): uso, cópia, mudança e venda livres, desde que o aviso de autoria acompanhe as cópias.
