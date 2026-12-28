@@ -1,0 +1,23 @@
+# ADR-0001: no caminho que decide o resultado, só + − × ÷ e raiz quadrada, em f64. Estas funções têm precisão
+# que varia por plataforma ou mudam o arredondamento. Para ângulos, use mb_physics::trig.
+disallowed-methods = [
+    { path = "f64::sin", reason = "ADR-0001: use mb_physics::trig" },
+    { path = "f64::cos", reason = "ADR-0001: use mb_physics::trig" },
+    { path = "f64::tan", reason = "ADR-0001: use mb_physics::trig" },
+    { path = "f64::sin_cos", reason = "ADR-0001: use mb_physics::trig" },
+    { path = "f64::asin", reason = "ADR-0001: use mb_physics::trig" },
+    { path = "f64::acos", reason = "ADR-0001: use mb_physics::trig" },
+    { path = "f64::atan", reason = "ADR-0001: use mb_physics::trig" },
+    { path = "f64::atan2", reason = "ADR-0001: use mb_physics::trig" },
+    { path = "f64::hypot", reason = "ADR-0001: use sqrt(x * x + y * y)" },
+    { path = "f64::exp", reason = "ADR-0001: precisão varia por plataforma" },
+    { path = "f64::exp2", reason = "ADR-0001: precisão varia por plataforma" },
+    { path = "f64::ln", reason = "ADR-0001: precisão varia por plataforma" },
+    { path = "f64::log", reason = "ADR-0001: precisão varia por plataforma" },
+    { path = "f64::log2", reason = "ADR-0001: precisão varia por plataforma" },
+    { path = "f64::log10", reason = "ADR-0001: precisão varia por plataforma" },
+    { path = "f64::cbrt", reason = "ADR-0001: precisão varia por plataforma" },
+    { path = "f64::powi", reason = "ADR-0001: precisão varia por plataforma" },
+    { path = "f64::powf", reason = "ADR-0001: precisão varia por plataforma" },
+    { path = "f64::mul_add", reason = "ADR-0001: arredonda uma vez só e muda o resultado" },
+]
