@@ -54,7 +54,7 @@ let outcome = game.resolve(&report); // códigos, nunca frases
 
 | ID | Item | Depende de | Esforço | Status |
 |---|---|---|---|---|
-| M1-01 | Projeto, licença, `rustfmt`, `clippy` com as funções proibidas e integração contínua | D3 | P | proposto |
+| M1-01 | Projeto, `rustfmt`, `clippy` com as funções proibidas e integração contínua | — | P | proposto |
 | M1-02 | Perfis de mesa, bola, feltro e taco, com as 75 combinações | M1-01 | M | proposto |
 | M1-03 | Gerador de vetores a partir do protótipo, com os números gravados em bits | — | M | proposto |
 | M1-04 | Movimento no pano e choque entre bolas | M1-02 | M | proposto |
@@ -96,7 +96,7 @@ let outcome = game.resolve(&report); // códigos, nunca frases
 | M3-01 | Formato da partida gravada: versões, perfis, sorteios, tacadas, decisões e hash de cada tacada | M2-01 | M | proposto |
 | M3-02 | `mb-audit`: refaz a partida e mostra a primeira diferença | M3-01 | P | proposto |
 | M3-03 | Documentação de cada equação e constante, com a origem | M1 | M | proposto |
-| M3-04 | Guia de contribuição e regra para propor mudança na física | D3 | P | proposto |
+| M3-04 | Guia de contribuição e regra para propor mudança na física | — | P | proposto |
 | M3-05 | Publicação no crates.io | M3-03 | P | proposto |
 | M3-06 | Página que mostra uma partida gravada no navegador, em WebAssembly | M3-01 | M | proposto |
 
@@ -130,7 +130,6 @@ Cada efeito entra sozinho, com nova versão da física, vetores e avaliação da
 
 | # | Pergunta | Recomendação | Bloqueia |
 |---|---|---|---|
-| D3 | Qual licença? | MIT ou Apache-2.0, à escolha de quem usa, como é comum em Rust; MPL-2.0 se a intenção for que melhorias voltem para o projeto | M1-01 |
 | D6 | As regras das modalidades também ficam nesta biblioteca? | Sim, num crate separado da física, para que o árbitro também possa ser auditado | M2 |
 | D11 | Quem confere a sinuca brasileira com o texto oficial da CBBS? | O responsável obtém o documento, e o texto do protótipo é comparado com ele | M2-07 |
 

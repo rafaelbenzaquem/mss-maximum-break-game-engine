@@ -5,6 +5,7 @@ Todas as mudanças relevantes desta biblioteca. Formato: Keep a Changelog; vers�
 ## [Não publicado]
 
 ### Adicionado
+- Licença MIT.
 - Plano de desenvolvimento, modelo físico com parâmetros e ADR-0001.
 
 ### Alterado

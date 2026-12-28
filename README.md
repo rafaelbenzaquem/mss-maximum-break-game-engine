@@ -24,4 +24,4 @@ O servidor e os aplicativos do jogo usam esta mesma biblioteca. Com ela, qualque
 
 ## Licença
 
-A biblioteca será livre. A licença ainda [não foi escolhida](docs/ROADMAP.md#decisões-em-aberto) e entra antes do primeiro código. Até lá, não há permissão de uso ou redistribuição.
+[MIT](LICENSE): uso, cópia, mudança e venda livres, desde que o aviso de autoria acompanhe as cópias.
