@@ -16,6 +16,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "mb-bot"
+version = "0.1.0"
+dependencies = [
+ "mb-aim",
+ "mb-physics",
+ "mb-rules",
+]
+
+[[package]]
 name = "mb-physics"
 version = "0.1.0"
 
