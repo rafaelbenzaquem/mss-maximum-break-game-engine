@@ -5,7 +5,7 @@ titulo: Plano de desenvolvimento — engine
 status: em-andamento
 evidencia: verificado
 relacionados: [ADR-0001, REF-MODELO]
-atualizado_em: 2026-12-28
+atualizado_em: 2026-12-30
 ---
 
 # Plano de desenvolvimento — engine
@@ -21,32 +21,24 @@ Portar o protótipo para Rust sem mudar o resultado, abrir o código e dar a qua
 | Crate | Conteúdo | Dependências |
 |---|---|---|
 | `mb-physics` | Estado, movimento, choques, caçapas, taco, perfis de mesa, bola e feltro, hash | Nenhuma, além da biblioteca padrão do Rust |
-| `mb-rules` | Bola 8, Bola 9, snooker e sinuca brasileira; decisões entre tacadas; reposição de bolas | `mb-physics` |
+| `mb-rules` | Bola 8, Bola 9, snooker e sinuca brasileira; decisões entre tacadas; reposição de bolas | `mb-physics`, `mb-aim` |
 | `mb-aim` | Linha de mira, bola fantasma, rebote e curva | `mb-physics` |
+| `mb-bot` | Adversário do computador em três níveis | `mb-physics`, `mb-aim`, `mb-rules` |
 | `mb-replay` | Formato da partida gravada e verificação | `mb-physics`, `mb-rules` |
 | `mb-audit` | Programa de linha de comando do verificador | `mb-replay` |
 
-`mb-rules` na biblioteca pública depende da [D6](#decisões-em-aberto).
+A `mb-rules` ficou na biblioteca pública pela decisão D6, do responsável, em 30/12/2026. O computador veio junto, por pedido na mesma data, e depende das regras para ensaiar as jogadas.
 
 ### Uso
 
-O [README](../README.md#usar) mostra uma tacada. Com as regras (M2), o fluxo fica assim:
-
-```rust
-// Esboço; os nomes podem mudar no M2.
-simulation.strike(shot);
-simulation.settle();
-
-assert_eq!(simulation.state_hash(), received_hash);
-let outcome = game.resolve(&simulation.events); // códigos, nunca frases
-```
+O [README](../README.md#usar) mostra uma tacada solta e uma partida inteira, com as regras e o computador.
 
 ## Marcos
 
 | Marco | Resultado | Esforço | Status |
 |---|---|---|---|
 | [M1 — Porte fiel](#m1--porte-fiel) | A física em Rust repete o protótipo bit a bit, em todas as plataformas | G | em-andamento |
-| [M2 — Regras e mira](#m2--regras-e-mira) | As quatro modalidades e a linha de mira, com o mesmo comportamento do protótipo; a Bola 8 e a mira saem primeiro | G | em-andamento |
+| [M2 — Regras e mira](#m2--regras-e-mira) | As quatro modalidades e a linha de mira, com o mesmo comportamento do protótipo, e o adversário do computador | G | em-andamento |
 | [M3 — Auditoria pública](#m3--auditoria-pública) | Qualquer pessoa baixa uma partida e confere o resultado | M | proposto |
 | [M4 — Calibração](#m4--calibração) | Valores medidos em mesa real no lugar das estimativas; em paralelo aos demais | G | proposto |
 | [M5 — Efeitos novos](#m5--efeitos-novos) | Desvio da branca, massé, tabela mais real e salto | G | proposto |
@@ -94,13 +86,14 @@ Para repetir: `cargo run --release -p mb-physics --example desempenho` e `node t
 
 | ID | Item | Depende de | Esforço | Status |
 |---|---|---|---|---|
-| M2-01 | Interface comum de partida: tacada, relatório, decisão pendente, resultado em códigos | M1 | M | proposto |
-| M2-02 | Bola 8 | M2-01 | M | proposto |
+| M2-01 | Interface comum de partida: tacada, relatório, decisão pendente, resultado em códigos. Falta a escolha padrão para quando o tempo acaba | M1 | M | em-andamento |
+| M2-02 | Bola 8 | M2-01 | M | em-validacao |
 | M2-03 | Linha de mira com um rebote e curva | M1 | M | em-validacao |
-| M2-04 | Bola 9: saída, push out, três faltas, reposição da 9 | M2-01 | M | proposto |
-| M2-05 | Marcas, "D", nomeação, sinuca e bola encostada | M2-01 | M | proposto |
-| M2-06 | Snooker: sequência, bola livre, falta e miss, preta de desempate | M2-05 | G | proposto |
-| M2-07 | Sinuca brasileira, conferida com o texto da CBBS | M2-05, D11 | M | proposto |
+| M2-04 | Bola 9: saída, push out, três faltas, reposição da 9 | M2-01 | M | em-validacao |
+| M2-05 | Marcas, "D", nomeação, sinuca e bola encostada | M2-01 | M | em-validacao |
+| M2-06 | Snooker: sequência, bola livre, falta e miss, preta de desempate | M2-05 | G | em-validacao |
+| M2-07 | Sinuca brasileira, igual à do protótipo; falta conferir com o texto da CBBS | M2-05, D11 | M | em-andamento |
+| M2-08 | Adversário do computador em três níveis, nas quatro modalidades | M2-01, M2-03 | G | em-validacao |
 
 - As decisões entre tacadas viram um tipo próprio, com a escolha padrão para quando o tempo acaba. Quem conta o tempo é o servidor.
 - A bola nomeada vai na tacada. O protótipo a deduz pela mira, o que não serve para o jogo online.
@@ -108,6 +101,24 @@ Para repetir: `cargo run --release -p mb-physics --example desempenho` e `node t
 - Os testes do protótipo são a base. O da partida inteira da sinuca brasileira precisa aceitar o fim com a preta encaçapada: hoje ele exige que ela ainda esteja na mesa e falha no macOS.
 
 **Pronto quando:** todos os casos do protótipo passam, e mil partidas sorteadas de cada modalidade chegam ao fim sem estado inválido.
+
+**Situação em 30/12/2026** (branch `feature/m2-regras-e-computador`; verificado por execução num Apple M4, sem validação do responsável):
+
+| Critério | Resultado |
+|---|---|
+| Casos do protótipo | 1139 passos de 12 partidas, com placar, vez, faltas, alvos e reposição iguais (`crates/mb-rules/tests/partidas.rs`) |
+| Mil partidas sorteadas | **Falta.** Até aqui, só as partidas do computador contra ele mesmo |
+
+Níveis do computador, em 16 partidas por confronto, todas até o fim (`cargo run --release -p mb-bot --example niveis -- 16`):
+
+| Modalidade | Médio × Fácil | Difícil × Médio | O Difícil decide em (média, máximo) |
+|---|---|---|---|
+| Bola 8 | 16 × 0 | 10 × 6 | 93 ms, 256 ms |
+| Bola 9 | 15 × 1 | 11 × 5 | 42 ms, 196 ms |
+| Sinuca brasileira | 16 × 0 | 16 × 0 | 54 ms, 114 ms |
+| Snooker | 16 × 0 | 15 × 1 | 175 ms, 708 ms |
+
+A força de cada nível contra uma pessoa ainda não foi avaliada.
 
 ### M3 — Auditoria pública
 
@@ -150,7 +161,6 @@ Cada efeito entra sozinho, com nova versão da física, vetores e avaliação da
 
 | # | Pergunta | Recomendação | Bloqueia |
 |---|---|---|---|
-| D6 | As regras das modalidades também ficam nesta biblioteca? | Sim, num crate separado da física, para que o árbitro também possa ser auditado | M2 |
 | D11 | Quem confere a sinuca brasileira com o texto oficial da CBBS? | O responsável obtém o documento, e o texto do protótipo é comparado com ele | M2-07 |
 
 A numeração é a do plano do produto, por isso não é seguida.
@@ -162,4 +172,4 @@ A numeração é a do plano do produto, por isso não é seguida.
 | Uma otimização muda o último bit | Vetores sem tolerância em toda mudança |
 | Contribuição externa altera a física sem intenção | Regra do M3-04: mudança de resultado exige nova versão e justificativa |
 | Interface pública congelada cedo demais | Versões 0.x até o lançamento do jogo; 1.0 junto com ele |
-| Custo dos bots no snooker | Medido no M1-08: 2,1 ms por tacada. Se não bastar, simular bolas paradas sem custo é a primeira melhoria a avaliar |
+| Custo do computador no snooker | Medido no M2-08: até 0,7 s por decisão no Difícil. Se não bastar num servidor com muitas mesas, simular bolas paradas sem custo é a primeira melhoria a avaliar |
