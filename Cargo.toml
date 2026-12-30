@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/mb-physics", "crates/mb-aim"]
+members = ["crates/mb-physics", "crates/mb-aim", "crates/mb-rules"]
 
 [workspace.package]
 version = "0.1.0"

@@ -1,0 +1,20 @@
+[package]
+name = "mb-rules"
+description = "Rules of 8-ball, 9-ball, snooker and Brazilian sinuca, with practice mode. Outcomes are codes, never text."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+keywords = ["billiards", "snooker", "pool", "rules"]
+categories = ["simulation", "game-engines"]
+
+[dependencies]
+mb-aim = { version = "0.1.0", path = "../mb-aim" }
+mb-physics = { version = "0.1.0", path = "../mb-physics" }
+
+[dev-dependencies]
+serde_json = { version = "1", features = ["float_roundtrip"] }
+
+[lints]
+workspace = true
